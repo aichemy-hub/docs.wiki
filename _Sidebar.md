@@ -1,2 +1,5 @@
-- [[Home]]
-- [[NMR Facility]]
+🏠 **[[Home]]**
+
+📈 **[[NMR Facility]]**
+
+- [[Installing NOMAD Client]]
