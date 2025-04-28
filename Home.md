@@ -5,4 +5,5 @@ Welcome to the docs!
 - [[NOMAD Server Infrastructure Notes]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
+- [[Updating NOMAD Client]]
 - [[NOMAD Troubleshooting]]
