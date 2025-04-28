@@ -2,4 +2,5 @@
 
 📈 **[[NMR Facility]]**
 
+- [[NOMAD Server Infrastructure Notes]]
 - [[Installing NOMAD Client]]
