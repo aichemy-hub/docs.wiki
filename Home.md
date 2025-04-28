@@ -7,3 +7,4 @@ Welcome to the docs!
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
 - [[NOMAD Troubleshooting]]
+- [[NOMAD Feature Tracker]]
