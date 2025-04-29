@@ -68,3 +68,13 @@
 
 **Status:** Unknown 🔴 
 
+---
+
+**Description:** Alphabetical dropdown list for experiments when submitting
+
+**Link:** N/A
+
+**Type of change:** NOMAD Server
+
+**Status:** Unknown 🔴
+
