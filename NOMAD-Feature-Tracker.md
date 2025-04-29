@@ -78,3 +78,12 @@
 
 **Status:** Unknown 🔴
 
+---
+
+**Description:** Making changes to experiment after submitting before running? 
+
+**Link:** N/A
+
+**Type of change:** NOMAD Server
+
+**Status:** Unknown 🔴
