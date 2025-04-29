@@ -77,4 +77,6 @@ Now we can reconfigure the updated version of the client:
 
 Follow the prompts as described at https://www.nomad-nmr.uk/docs/getting-started/client-installation/#config. Ensure you enter the correct instrument ID from http://aichemy-nmr.ch.ic.ac.uk/admin/instruments.
 
-TODO: reconfigure IcoNMR.                                                                 
+Finally, we need to reconfigure IcoNMR to use the folders we've status_files and submit_files we've created. Follow the `IconNMR Configuration <https://www.nomad-nmr.uk/docs/getting-started/IconNMR-configuration>`_ instructions. The fields should be pre-filled and it should be enough to click on each one as if to change it, then re-save. 
+
+You can now run `nomad-client` in the terminal to restart the client.                                                        
