@@ -1,6 +1,6 @@
 # NOMAD Feature Tracker
 
-**Description:** An auto-delete feature for when all of the slots have been allocated.
+**Description:** An auto-delete feature for when all of the slots have been allocated. Perhaps when more slots are requested than are available?
 
 **Link:** N/A
 
@@ -11,6 +11,18 @@
 ---
 
 **Description:** The ability to add documents to the server. We have several SOPs etc. that need to be available to our users.
+
+**Link:** N/A
+
+**Type of change:** NOMAD Server
+
+**Status:** Unknown 🔴 
+
+---
+
+---
+
+**Description:** The ability to copy experiment information into sequential holder numbers.
 
 **Link:** N/A
 
@@ -40,7 +52,7 @@
 
 ---
 
-**Description:** A break down of experiments per user/group for accounting
+**Description:** A break down of experiments per user/group for accounting.
 
 **Link:** https://github.com/nomad-nmr/nomad-server/issues/196
 
@@ -50,7 +62,7 @@
 
 ---
 
-**Description:** Label spreadsheets by users/group and separate by lines/tabs for users/groups for accounting
+**Description:** Label spreadsheets by users/group and separate by lines/tabs for users/groups for accounting.
 
 **Link:** https://github.com/nomad-nmr/nomad-server/issues/194
 
@@ -60,7 +72,7 @@
 
 ---
 
-**Description:** An alphabetical sorter in the grants section
+**Description:** An alphabetical sorter in the grants section.
 
 **Link:** N/A
 
@@ -70,7 +82,7 @@
 
 ---
 
-**Description:** Alphabetical dropdown list for experiments when submitting
+**Description:** Alphabetical dropdown list for experiments when submitting.
 
 **Link:** N/A
 
