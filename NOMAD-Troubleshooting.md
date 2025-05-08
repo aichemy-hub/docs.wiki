@@ -42,6 +42,14 @@ sudo systemctl start docker
 sudo docker compose up -d
 ```
 
+You can check the status of the Docker daemon by running:
+
+```bash
+sudo systectl status docker
+```
+
+## TODO: restart disk usage doku service 
+
 ## Problems submitting jobs to an NMR instrument
 
 ### Check you are logged in as default user on IconNMR
