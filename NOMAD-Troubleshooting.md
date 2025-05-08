@@ -24,7 +24,7 @@ which will launch it in the background.
 The virtual machine running the NOMAD server will reboot from time to time for automatic updates.
 The Docker containers running the NOMAD server should restart automatically when this happens.
 
-To check that the Docker containers are running, ssh into the server `ssh <your-username>@aichemy-nmr.ch.ic.ac.uk` then run:
+To check that the Docker containers are running, SSH into the server `ssh <your-username>@aichemy-nmr.ch.ic.ac.uk` then run:
 
 ```bash
 > sudo docker container ls
@@ -45,10 +45,26 @@ sudo docker compose up -d
 You can check the status of the Docker daemon by running:
 
 ```bash
-sudo systectl status docker
+sudo systemctl status docker
 ```
 
-## TODO: restart disk usage doku service 
+## The storage monitor page is not available 
+
+The doku storage and container monitoring page should be available at http://aichemy-nmr.ch.ic.ac.uk:9090/site/.
+
+If it isn't, SSH to the server with `ssh <your-username>@aichemy-nmr.ch.ic.ac.uk` then run:
+
+```bash
+sudo docker run --name doku -d -v /var/run/docker.sock:/var/run/docker.sock:ro -v /:/hostroot:ro -p 9090:9090 amerkurev/doku
+```
+
+If you get an error like "docker: Error response from daemon: Conflict. The container name "/doku" is already in use by container "e7df2aa47b83516fed93191a18707f133392f53ecba154c07cb1da8e6c78d230"...", copy the long hash in the quotes and run:
+
+```bash
+sudo docker container rm e7df2aa47b83516fed93191a18707f133392f53ecba154c07cb1da8e6c78d230
+```
+
+then rerun the first command again. 
 
 ## Problems submitting jobs to an NMR instrument
 
