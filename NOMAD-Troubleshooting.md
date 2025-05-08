@@ -66,3 +66,5 @@ If not, log in as the default user.
   Run ``ps aux | grep node`` if the results show something line ``node ./src/app.js run -v``
   then the client is running. If it is not, start it with by running ``nomad-client`` in
   the terminal.
+
+## TODO instructions for restarting client 
