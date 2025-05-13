@@ -1,8 +1,6 @@
-NOMAD Server Infrastructure Notes
-===========
+# NOMAD Server Infrastructure Notes
 
-General Setup
--------------
+## General Setup
 
 Each client computer has to be running the NOMAD client, found on
 https://github.com/nomad-nmr/nomad-spect-client. The NOMAD client is
@@ -13,8 +11,7 @@ When an NMR experiment is executed, the data will be copied onto the NOMAD
 server and available to users on the college network via
 http://aichemy-nmr.ch.ic.ac.uk.
 
-Network Connectivity
---------------------
+## Network Connectivity
 
 The computers in the lab are disconnected from the college network but are
 connected to each other through a local lab network. There is one computer in
@@ -37,3 +34,48 @@ request to the server. It will then send the response back to the client. Check
 the `debug guide <./nomad-debug-guide.rst>`_ for more information on how to
 check the caddy proxy is working properly.
 
+## nomad-client service
+
+In /etc/systemd/system/nomad-client.service:
+
+```
+[Unit]
+Description=Nomad Client
+
+[Service]
+ExecStart=/home/nmrsu/bin/nomad-client
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then in ~/bin/nomad-client:
+
+```
+#!/usr/bin/env bash
+
+npm run verbose --prefix /opt/nomad-spect-client/
+```
+
+To start, stop, view status:
+
+```bash
+sudo systemctl start nomad-client
+sudo systemctl stop nomad-client
+sudo systemctl status nomad-client
+```
+
+To make sure it will run when the system reboots
+
+```bash
+sudo systemctl enable nomad-client
+```
+
+> [!IMPORTANT] 
+> There is no need to manually run `nomad-client` from the command line. This is now all handled through the service set up above. 
+
+To view the logs, run:
+
+```bash
+sudo journalctl -u nomad-client
+```
