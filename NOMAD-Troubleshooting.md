@@ -79,8 +79,5 @@ If not, log in as the default user.
   It should say if the instrument is connected or not. If the instrument is connected,
   this is not the issue.
 - If the instrument is not connected check if the nomad client is running on the computer.
-  Run ``ps aux | grep node`` if the results show something line ``node ./src/app.js run -v``
-  then the client is running. If it is not, start it with by running ``nomad-client`` in
-  the terminal.
-
-## TODO instructions for restarting client 
+  Run `sudo systemctl status nomad-client`. If the status is "Inactive (dead)" or similar,
+  try starting the service again with `sudo systemctl start nomad-client`. 
