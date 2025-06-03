@@ -79,3 +79,7 @@ To view the logs, run:
 ```bash
 sudo journalctl -u nomad-client
 ```
+
+## unofficial node builds
+
+We're running CentOS7 on instrument machines, which isn't compatible with official recent builds of node (>v18) and npm. In order to install later version of nomad-client (>3.4.0) we had to use an unofficial build of node. See this issue for details: https://github.com/aichemy-hub/docs/issues/30 
