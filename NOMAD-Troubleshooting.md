@@ -81,3 +81,13 @@ If not, log in as the default user.
 - If the instrument is not connected check if the nomad client is running on the computer.
   Run `sudo systemctl status nomad-client`. If the status is "Inactive (dead)" or similar,
   try starting the service again with `sudo systemctl start nomad-client`. 
+
+## Cannot `npm install` new versions of nomad-client
+
+### Check that you have a proxy tunnel open
+
+Make sure you have a terminal window open in which you are running `ssh -D 8080 <username>@serv10` to enable the proxy tunnel.
+
+### Make sure https-proxy is set in npm config
+
+Run `npm config get https-proxy`. The output should be `socks5h://127.0.0.1:9050`. If it isn't, run `npm config set https-proxy=socks5h://127.0.0.1:8080`. 
