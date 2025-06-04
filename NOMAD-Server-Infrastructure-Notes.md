@@ -82,4 +82,18 @@ sudo journalctl -u nomad-client
 
 ## unofficial node builds
 
-We're running CentOS7 on instrument machines, which isn't compatible with official recent builds of node (>v18) and npm. In order to install later version of nomad-client (>3.4.0) we had to use an unofficial build of node. See this issue for details: https://github.com/aichemy-hub/docs/issues/30 
+We're running CentOS7 on instrument machines, which isn't compatible with official recent builds of node (>v18) and npm. In order to install later version of nomad-client (>3.4.0) we had to use an unofficial build of node. See this issue for details: https://github.com/aichemy-hub/docs/issues/30
+
+## Doku disk monitoring 
+
+[Doku](https://github.com/amerkurev/doku) is running at http://aichemy-nmr.ch.ic.ac.uk:9090/. It can be used to monitor disk usage of Docker volumes and bind mounts.
+
+The Dockerfile is on the server at /doku-dashboard/. 
+
+## TIG (Telegraf/InfluxDB/Grafana) stack
+
+A TIG stack has been used to monitor disk usage over time. There is a [public Grafana dashboard](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (internal to Imperial) showing disk usage, RAM and CPU over time. 
+
+Disk usage of over 85% should trigger a Slack message in the #alerts channel of the aichemy Slack workspace. 
+
+The Dockerfile and other config files are on the server at /tig-stack/.
