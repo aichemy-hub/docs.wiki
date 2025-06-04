@@ -92,7 +92,7 @@ The Dockerfile is on the server at /doku-dashboard/.
 
 ## TIG (Telegraf/InfluxDB/Grafana) stack
 
-A TIG stack has been used to monitor disk usage over time. There is a [public Grafana dashboard](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (internal to Imperial) showing disk usage, RAM and CPU over time. 
+A TIG stack has been set up to monitor disk usage over time. There is a [public Grafana dashboard](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (internal to Imperial) showing disk usage, RAM and CPU over time. 
 
 Disk usage of over 85% should trigger a Slack message in the #alerts channel of the aichemy Slack workspace. 
 
