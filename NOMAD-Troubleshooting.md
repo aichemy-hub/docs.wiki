@@ -55,16 +55,15 @@ The doku storage and container monitoring page should be available at http://aic
 If it isn't, SSH to the server with `ssh <your-username>@aichemy-nmr.ch.ic.ac.uk` then run:
 
 ```bash
-sudo docker run --name doku -d -v /var/run/docker.sock:/var/run/docker.sock:ro -v /:/hostroot:ro -p 9090:9090 amerkurev/doku
+sudo docker container ls
 ```
 
-If you get an error like "docker: Error response from daemon: Conflict. The container name "/doku" is already in use by container "e7df2aa47b83516fed93191a18707f133392f53ecba154c07cb1da8e6c78d230"...", copy the long hash in the quotes and run:
+There should be an entry for amerkurev/doku with status "Up _n_ days". To restart the container, navigate to `/doku-dashboard/` and run
 
 ```bash
-sudo docker container rm e7df2aa47b83516fed93191a18707f133392f53ecba154c07cb1da8e6c78d230
+sudo docker compose down
+sudo docker compose up -d
 ```
-
-then rerun the first command again. 
 
 ## Problems submitting jobs to an NMR instrument
 
