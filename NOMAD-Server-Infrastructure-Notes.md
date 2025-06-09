@@ -15,7 +15,7 @@ http://aichemy-nmr.ch.ic.ac.uk.
 
 The computers in the lab are disconnected from the college network but are
 connected to each other through a local lab network. There is one computer in
-the lab ``serv-10`` which is both on the lab network and on the college network
+the lab `serv-10` which is both on the lab network and on the college network
 and internet.
 
 The NOMAD system consists of the following components:
@@ -27,11 +27,11 @@ The NOMAD system consists of the following components:
 
 In order for NOMAD to work the client computers must be able to reach the
 server via the college network. This is achieved by creating a HTTP proxy on
-``serv-10``, via `caddy <https://caddyserver.com/docs>`_. When the client needs
-to talk to the NOMAD server, it talks sends an HTTP request to ``serv-10``.
+`serv-10`, via [caddy](https://caddyserver.com/docs). When the client needs
+to talk to the NOMAD server, it talks sends an HTTP request to `serv-10`.
 ``serv-10`` has caddy running on it (on port 80) and it will send this
 request to the server. It will then send the response back to the client. Check
-the `debug guide <./nomad-debug-guide.rst>`_ for more information on how to
+the [[NOMAD Troubleshooting]] page for more information on how to
 check the caddy proxy is working properly.
 
 ## nomad-client service
