@@ -98,9 +98,9 @@ Disk usage of over 85% should trigger a Slack message in the #alerts channel of 
 
 The Dockerfile and other config files are on the server at /tig-stack/.
 
-## HTTPS Access (in progress) 
+## HTTPS Access
 
-We are setting up HTTPS access adapted from the RSE steps outlined below: 
+HTTPS access has been set up as adapted from the RSE steps outlined below: 
 
 Procure a TLS certificate to enable https connections to your app.
 - Suggest running the following commands in a directory such as `tls/something_rcs_ic_ac_uk/request`.
