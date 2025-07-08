@@ -8,3 +8,4 @@
 - [[Updating NOMAD Client]]
 - [[NOMAD Troubleshooting]]
 - [[NOMAD Feature Tracker]]
+- [[Restoring NOMAD Server from Backup]]
