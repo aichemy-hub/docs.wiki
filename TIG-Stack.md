@@ -9,9 +9,9 @@ Disk usage of over 85% should trigger a Slack message in the #alerts channel of 
 <img width="964" height="815" alt="image" src="https://github.com/user-attachments/assets/ad0c90fb-f6d8-4a2f-a667-c9c2f0dbd3d5" />
 
 
-The Dockerfile and other config files are on the server at /tig-stack/.
+The docker-compose.yaml and other config files are on the server at /tig-stack/.
 
-Example Dockerfile:
+Example docker-compose.yaml:
 
 ```docker
 version: '3.8'
