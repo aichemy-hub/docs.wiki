@@ -4,6 +4,7 @@
 
 - [[NOMAD Infrastructure Notes]]
   - [[NOMAD Client Service]]
+  - [[TIG Stack]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
