@@ -3,6 +3,10 @@ Welcome to the docs!
 📈 **[[NMR Facility]]**
 
 - [[NOMAD Infrastructure Notes]]
+  - [[NOMAD Client Service]]
+  - [[TIG Stack]]
+  - [[Doku Monitoring Dashboard]]
+  - [[TLS Certificates]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
