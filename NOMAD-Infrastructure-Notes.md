@@ -11,42 +11,50 @@ When an NMR experiment is executed, the data will be copied onto the NOMAD
 server and available to users on the college network via
 http://aichemy-nmr.ch.ic.ac.uk.
 
-<img width="2925" height="700" alt="ICL NOMAD diagram" src="https://github.com/user-attachments/assets/9f25fdb4-70d4-482f-9684-b0693f72d798" />
+See https://www.nomad-nmr.uk/ for full NOMAD documentation.
 
+## Detailed setup
 
-## Network Connectivity
-
-The computers in the lab are disconnected from the college network but are
-connected to each other through a local lab network. There is one computer in
-the lab `serv-10` which is both on the lab network and on the college network
-and internet.
-
-The NOMAD system consists of the following components:
+The NOMAD system consists of the following core components:
 
 * A server (https://github.com/nomad-nmr/nomad-server) running in the college cloud
   available at http://aichemy-nmr.ch.ic.ac.uk.
 * A client (https://github.com/nomad-nmr/nomad-spect-client) running on each lab computer
   connected to an NMR machine.
 
-In order for NOMAD to work the client computers must be able to reach the
-server via the college network. This is achieved by creating a HTTP proxy on
-`serv-10`, via [caddy](https://caddyserver.com/docs). When the client needs
-to talk to the NOMAD server, it talks sends an HTTP request to `serv-10`.
-``serv-10`` has caddy running on it (on port 80) and it will send this
-request to the server. It will then send the response back to the client. Check
-the [[NOMAD Troubleshooting]] page for more information on how to
-check the caddy proxy is working properly.
+We have additional components in place for improved system resilience in production:
+
+* A [TIG Stack](https://github.com/alekece/tig-stack) to monitor CPU, memory and disk usage. The public dashboard is running [here](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (note http not https).
+* Cron jobs to perform daily backups to the Research Data Store ephemeral space.
+* An alert set up connected to our Slack workspace, which will fire when the disk space reaches 85%. 
+
+<img width="2925" height="700" alt="ICL NOMAD diagram" src="https://github.com/user-attachments/assets/9f25fdb4-70d4-482f-9684-b0693f72d798" />
 
 ## nomad-client service
+
+We run the nomad client as a Linux service so it starts automatically at startup. 
 
 In /etc/systemd/system/nomad-client.service:
 
 ```
 [Unit]
-Description=Nomad Client
+Description=Nomad Spect Client task
+After=network.target
 
 [Service]
+Type=simple
+User=nmrsu
+WorkingDirectory=/opt/nomad-spect-client
+
+# Set PATH to the exact nvm version's bin (simplest/robust):
+Environment=PATH=/home/nmrsu/.nvm/versions/node/v20.12.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+
+# Run bash file (see below) directly:
 ExecStart=/home/nmrsu/bin/nomad-client
+
+# Get the service to attempt a restart on failure
+Restart=on-failure
+RestartSec=2s
 
 [Install]
 WantedBy=multi-user.target
@@ -57,8 +65,10 @@ Then in ~/bin/nomad-client:
 ```
 #!/usr/bin/env bash
 
-npm run verbose --prefix /opt/nomad-spect-client/
+/home/nmrsu/.nvm/versions/node/v20.12.2/bin/npm run verbose --prefix /opt/nomad-spect-client
 ```
+
+Ensure the above file is executable e.g. `chmod +x ~/bin/nomad-client`.
 
 To start, stop, view status:
 
@@ -68,14 +78,11 @@ sudo systemctl stop nomad-client
 sudo systemctl status nomad-client
 ```
 
-To make sure it will run when the system reboots
+To make sure it runs when the system reboots:
 
 ```bash
 sudo systemctl enable nomad-client
 ```
-
-> [!IMPORTANT] 
-> There is no need to manually run `nomad-client` from the command line. This is now all handled through the service set up above. 
 
 To view the logs, run:
 
