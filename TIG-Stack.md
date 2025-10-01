@@ -1,8 +1,13 @@
 # TIG (Telegraf/InfluxDB/Grafana) Stack
 
-A TIG stack has been set up to monitor disk usage over time. There is a [public Grafana dashboard](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (internal to Imperial) showing disk usage, RAM and CPU over time. 
+A TIG stack has been set up to monitor disk usage over time. There is a [public Grafana dashboard](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (internal to Imperial) showing disk usage, RAM and CPU over time.
 
-Disk usage of over 85% should trigger a Slack message in the #alerts channel of the aichemy Slack workspace. 
+<img width="1260" height="663" alt="image" src="https://github.com/user-attachments/assets/0fb1f7cb-6e8b-4d44-ad68-a8b295f76eda" />
+
+Disk usage of over 85% should trigger a Slack message in the #alerts channel of the aichemy Slack workspace. This is configured within Grafana directly (see below). 
+
+<img width="964" height="815" alt="image" src="https://github.com/user-attachments/assets/ad0c90fb-f6d8-4a2f-a667-c9c2f0dbd3d5" />
+
 
 The Dockerfile and other config files are on the server at /tig-stack/.
 
