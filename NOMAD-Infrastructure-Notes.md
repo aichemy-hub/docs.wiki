@@ -1,4 +1,4 @@
-# NOMAD Server Infrastructure Notes
+# NOMAD Infrastructure Notes
 
 ## General Setup
 
