@@ -3,6 +3,7 @@
 📈 **[[NMR Facility]]**
 
 - [[NOMAD Infrastructure Notes]]
+  - [[NOMAD Client Service]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
