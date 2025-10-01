@@ -26,7 +26,8 @@ We have additional components in place for improved system resilience in product
 
 * A [TIG Stack](https://github.com/alekece/tig-stack) to monitor CPU, memory and disk usage. The public dashboard is running [here](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (note http not https).
 * Cron jobs to perform daily backups to the Research Data Store ephemeral space.
-* An alert set up connected to our Slack workspace, which will fire when the disk space reaches 85%. 
+* An alert system connected to our Slack workspace, which will fire when the disk space reaches 85%.
+* A [Doku](https://github.com/amerkurev/doku) dashboard is running [here](http://aichemy-nmr.ch.ic.ac.uk:9090/) (note http not https). It can be used to monitor disk usage of Docker volumes and bind mounts.
 
 <img width="2925" height="700" alt="ICL NOMAD diagram" src="https://github.com/user-attachments/assets/9f25fdb4-70d4-482f-9684-b0693f72d798" />
 
@@ -90,16 +91,6 @@ To view the logs, run:
 sudo journalctl -u nomad-client
 ```
 
-## unofficial node builds
-
-We're running CentOS7 on instrument machines, which isn't compatible with official recent builds of node (>v18) and npm. In order to install later version of nomad-client (>3.4.0) we had to use an unofficial build of node. See this issue for details: https://github.com/aichemy-hub/docs/issues/30
-
-## Doku disk monitoring 
-
-[Doku](https://github.com/amerkurev/doku) is running at http://aichemy-nmr.ch.ic.ac.uk:9090/. It can be used to monitor disk usage of Docker volumes and bind mounts.
-
-The Dockerfile is on the server at /doku-dashboard/. 
-
 ## TIG (Telegraf/InfluxDB/Grafana) stack
 
 A TIG stack has been set up to monitor disk usage over time. There is a [public Grafana dashboard](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c) (internal to Imperial) showing disk usage, RAM and CPU over time. 
@@ -107,6 +98,12 @@ A TIG stack has been set up to monitor disk usage over time. There is a [public 
 Disk usage of over 85% should trigger a Slack message in the #alerts channel of the aichemy Slack workspace. 
 
 The Dockerfile and other config files are on the server at /tig-stack/.
+
+## Doku disk monitoring 
+
+[Doku](https://github.com/amerkurev/doku) is running at http://aichemy-nmr.ch.ic.ac.uk:9090/. It can be used to monitor disk usage of Docker volumes and bind mounts.
+
+The Dockerfile is on the server at /doku-dashboard/. 
 
 ## HTTPS Access
 
