@@ -37,3 +37,4 @@ See the dedicated pages below for more information on each component:
 - [[TIG Stack]]
 - [[Doku Monitoring Dashboard]]
 - [[TLS Certificates]]
+- [[NOMAD Server Backups]]
