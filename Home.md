@@ -7,6 +7,7 @@ Welcome to the docs!
   - [[TIG Stack]]
   - [[Doku Monitoring Dashboard]]
   - [[TLS Certificates]]
+  - [[NOMAD Server Backups]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
