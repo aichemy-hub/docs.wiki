@@ -11,7 +11,7 @@ When an NMR experiment is executed, the data will be copied onto the NOMAD
 server and available to users on the college network via
 http://aichemy-nmr.ch.ic.ac.uk.
 
-<img width="2925" height="900" alt="ICL NOMAD diagram" src="https://github.com/user-attachments/assets/9f25fdb4-70d4-482f-9684-b0693f72d798" />
+<img width="2925" height="600" alt="ICL NOMAD diagram" src="https://github.com/user-attachments/assets/9f25fdb4-70d4-482f-9684-b0693f72d798" />
 
 
 ## Network Connectivity
