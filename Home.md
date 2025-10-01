@@ -2,7 +2,7 @@ Welcome to the docs!
 
 📈 **[[NMR Facility]]**
 
-- [[NOMAD Server Infrastructure Notes]]
+- [[NOMAD Infrastructure Notes]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
