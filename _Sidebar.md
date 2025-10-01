@@ -6,6 +6,7 @@
   - [[NOMAD Client Service]]
   - [[TIG Stack]]
   - [[Doku Monitoring Dashboard]]
+  - [[TLS Certificates]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
