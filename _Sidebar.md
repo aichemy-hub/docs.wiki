@@ -8,7 +8,7 @@
   - [[Doku Monitoring Dashboard]]
   - [[TLS Certificates]]
   - [[NOMAD Server Backups]]
-  - [[DRX400 <-> ch-nmrserv-bridge setup]]
+  - [[DRX400 via ch‐nmrserv‐bridge setup]]
 - [[Updating NOMAD Server]]
 - [[Installing NOMAD Client]]
 - [[Updating NOMAD Client]]
