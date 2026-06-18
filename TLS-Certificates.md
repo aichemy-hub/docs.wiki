@@ -1,3 +1,5 @@
+**This is now out of date - to be updated with new auto-renewing certificates once sorted**
+
 # TLS Certificates
 
 HTTPS access has been set up as adapted from the RSE steps outlined below. Note that the same process can be followed for renewing the certificates each year.
