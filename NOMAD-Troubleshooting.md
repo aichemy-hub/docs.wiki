@@ -1,25 +1,6 @@
 # NOMAD Troubleshooting
 
-## NOMAD server is not accessible from inside the lab
-
-Enter http://192.160.103.85 into the browser (this link should also be
-bookmarked). If you can't reach NOMAD, it may mean that either the server or
-proxy is offline. If you can reach http://aichemy-nmr.ch.ic.ac.uk, on a
-computer connected to the college network, ie not one of the lab computers,
-then the server is running and it's probably the proxy that is offline.
-
-To verify the proxy is working, go on ``serv-10`` and run
-``ps aux | grep caddy`` to see if caddy is running. If it is running you should
-see something like ``/usr/local/bin caddy run --config /etc/caddy/Caddyfile`` in the output.
-If it is not running run:
-
-```bash
-/usr/local/bin/caddy run --config /etc/caddy/Caddyfile &
-```
-
-which will launch it in the background.
-
-## NOMAD server is not accessible from outside the lab
+## NOMAD server is not accessible
 
 The virtual machine running the NOMAD server will reboot from time to time for automatic updates.
 The Docker containers running the NOMAD server should restart automatically when this happens.
@@ -67,26 +48,12 @@ sudo docker compose up -d
 
 ## Problems submitting jobs to an NMR instrument
 
-### Check you are logged in as default user on IconNMR
-
-If not, log in as the default user.
-
 ### Check that the server can see the client on the instrument machine
 
 - First, check that the instrument is connected to the server by going to
-  the NOMAD UI at http://192.160.103.85 and looking at the instrument list.
+  the NOMAD UI at https://aichemy-nmr.ch.ic.ac.uk and looking at the instrument list.
   It should say if the instrument is connected or not. If the instrument is connected,
   this is not the issue.
 - If the instrument is not connected check if the nomad client is running on the computer.
   Run `sudo systemctl status nomad-client`. If the status is "Inactive (dead)" or similar,
   try starting the service again with `sudo systemctl start nomad-client`. 
-
-## Cannot `npm install` new versions of nomad-client
-
-### Check that you have a proxy tunnel open
-
-Make sure you have a terminal window open in which you are running `ssh -D 8080 <username>@serv10` to enable the proxy tunnel.
-
-### Make sure https-proxy is set in npm config
-
-Run `npm config get https-proxy`. The output should be `socks5h://127.0.0.1:9050`. If it isn't, run `npm config set https-proxy=socks5h://127.0.0.1:8080`. 
