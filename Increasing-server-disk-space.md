@@ -1,0 +1,4 @@
+- Check the disk usage on [the Grafana site](http://aichemy-nmr.ch.ic.ac.uk:3000/public-dashboards/b9a717b6fa6e439aba8bd6a383b2d10c?from=now-1y&to=now&timezone=browser)
+- When the disk usage is approaching ~85% request an increase from ICT by raising a [generic request ticket](https://servicemgt.imperial.ac.uk/ask?id=sc_cat_item&sys_id=82cd1d2b1b4fe510ce015525464bcb8e)
+- In the ticket, give the name of the server (aichemy-nmr.ch.ic.ac.uk) and the volume you want to increase (/dev/mapper/vg_aichemynmr-lv_root). You can find the name of the volume by SSHing into the server and typing `df -h` and looking for the one that is approaching ~85% full.
+- ICT do not need to turn the server off or restart it to increase the quota.  
