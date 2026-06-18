@@ -36,6 +36,7 @@ sudo vim docker-compose.yaml
 * Restart the server by running
 
 ```bash
+sudo docker compose down
 sudo docker compose up -d
 ```
 
