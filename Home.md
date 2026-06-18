@@ -15,3 +15,4 @@ Welcome to the docs!
 - [[NOMAD Troubleshooting]]
 - [[NOMAD Feature Tracker]]
 - [[Restoring NOMAD Server from Backup]]
+- [[Increasing server disk space]]
