@@ -57,3 +57,7 @@ sudo docker compose up -d
 - If the instrument is not connected check if the nomad client is running on the computer.
   Run `sudo systemctl status nomad-client`. If the status is "Inactive (dead)" or similar,
   try starting the service again with `sudo systemctl start nomad-client`. 
+
+# Checking client logs
+
+Run `journalctl -u nomad-client -e` to view the whole log of the nomad-cleint service. To pull out (grep) errors only, run  `journalctl -u nomad-client -e | grep Error`.
