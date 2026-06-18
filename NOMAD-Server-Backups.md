@@ -74,3 +74,5 @@ else
     exit 1
 fi
 ```
+
+**If the backups stop working for any reason there will be no way to tell. We should set up monitoring and in the meantime manually check ~weekly if backups are appearing in `/mnt/aichemyrds/ephemeral`.**
