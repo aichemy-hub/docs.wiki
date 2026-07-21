@@ -6,6 +6,7 @@
 - [[Pre‐Commit Hooks]]
 - [[Continuous Integration]]
 - [[Deployment]]
+- [[Protecting the Main Branch]]
 
 📈 **[[NMR Facility]]**
 
