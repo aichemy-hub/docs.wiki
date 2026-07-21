@@ -5,6 +5,7 @@
 - [[Repository Foundations]]
 - [[Pre‐Commit Hooks]]
 - [[Continuous Integration]]
+- [[Deployment]]
 
 📈 **[[NMR Facility]]**
 
