@@ -7,6 +7,7 @@
 - [[Continuous Integration]]
 - [[Deployment]]
 - [[Protecting the Main Branch]]
+- [[Dependabot]]
 
 📈 **[[NMR Facility]]**
 
