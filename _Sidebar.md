@@ -1,5 +1,7 @@
 🏠 **[[Home]]**
 
+:octocat: **[[Python Repo Setup Guide]]**
+
 📈 **[[NMR Facility]]**
 
 - [[NOMAD Infrastructure Notes]]
