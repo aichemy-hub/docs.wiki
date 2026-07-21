@@ -3,7 +3,7 @@
 :octocat: **[[Python Repo Setup Guide]]**
 
 - [[Repository Foundations]]
-- [[Pre-Commit Hooks]]
+- [[Pre‐Commit-Hooks]]
 
 📈 **[[NMR Facility]]**
 
