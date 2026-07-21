@@ -4,6 +4,7 @@
 
 - [[Repository Foundations]]
 - [[Pre‐Commit Hooks]]
+- [[Continuous Integration]]
 
 📈 **[[NMR Facility]]**
 
