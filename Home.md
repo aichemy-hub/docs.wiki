@@ -1,4 +1,4 @@
-Welcome to the docs!
+Welcome to the aichemy software wiki!
 
 📈 **[[NMR Facility]]**
 
