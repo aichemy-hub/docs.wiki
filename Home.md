@@ -1,5 +1,9 @@
 Welcome to the aichemy software wiki!
 
+:octocat: **[[Python Repo Setup Guide]]**
+
+- [[Repository Foundations]]
+
 📈 **[[NMR Facility]]**
 
 - [[NOMAD Infrastructure Notes]]
