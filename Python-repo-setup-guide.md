@@ -15,7 +15,7 @@ The pages build on each other in the order below, so if you are setting up a new
 | Page | What it covers |
 | --- | --- |
 | [[Repository Foundations]] | Creating the repository and laying out the files that everything else assumes: `pyproject.toml`, `.gitignore`, the `.github/` directory, and how the two example repos manage dependencies. |
-| [[Pre-commit Hooks]] | Automatic formatting, linting and type checking that runs on your machine before a commit is created. This is your first and fastest quality gate that catches problems in seconds rather than minutes. |
+| [[Pre-Commit Hooks]] | Automatic formatting, linting and type checking that runs on your machine before a commit is created. This is your first and fastest quality gate that catches problems in seconds rather than minutes. |
 | [[Continuous Integration]] | GitHub Actions from first principles: workflows, jobs, steps and runners. Walks through the `ci.yml`, explains matrix builds across operating systems, and shows how the pre-commit hooks are re-run in CI as a QA step. |
 | [[Deployment]] | The "CD" half of CI/CD. How to build a MkDocs site and publish it to GitHub Pages automatically on every merge to `main`, including the Pages settings and token permissions that make it work. |
 | [[Protecting the Main Branch]] | Why `main` should be read only to everyone (including you), and how to configure a ruleset so changes can only arrive through a reviewed pull request with passing checks. |
