@@ -8,7 +8,7 @@
 - [[Deployment]]
 - [[Protecting the Main Branch]]
 - [[Dependabot]]
-- [[Issues and PR Templates]]
+- [[Issue and PR Templates]]
 
 📈 **[[NMR Facility]]**
 
