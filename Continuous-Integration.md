@@ -89,7 +89,7 @@ Four ways this workflow can start:
 - `push`: any push to any branch. Catches problems on feature branches before a pull request exists.
 - `pull_request`: when a pull request is opened or updated. This is the run that gates merging.
 - `workflow_dispatch`: adds a **Run workflow** button in the Actions tab, so you can trigger a run by hand. Useful for confirming that a fix to the workflow itself works, or for re running after an external service outage.
-- `workflow_call`: allows *another workflow* to invoke this one as a reusable component. A deployment workflow could use this so that documentation only publishes after tests pass. See [Deployment](#).
+- `workflow_call`: allows *another workflow* to invoke this one as a reusable component. A deployment workflow could use this so that documentation only publishes after tests pass. See [[Deployment]].
 
 An example of narrowing the push trigger:
 
@@ -114,7 +114,7 @@ The trade off: In the first example we get feedback on every feature branch push
         if: always()
 ```
 
-This job re runs every hook from [Pre-commit Hooks](#) on GitHub's servers. The whole thing is under ten lines because `pre-commit/action` handles installing pre-commit, caching the hook environments and running `pre-commit run --all-files` for you.
+This job re runs every hook from [[Pre‐Commit Hooks]] on GitHub's servers. The whole thing is under ten lines because `pre-commit/action` handles installing pre-commit, caching the hook environments and running `pre-commit run --all-files` for you.
 
 It's worth running these in CI because local hooks are opt in and skippable:
 
@@ -123,7 +123,7 @@ It's worth running these in CI because local hooks are opt in and skippable:
 - Someone editing a file through the GitHub web interface never touches a local hook.
 - Hook versions can drift if a collaborator has an old checkout.
 
-Combined with branch protection (see [Protecting the Main Branch](#)), it becomes impossible for unformatted or untyped code to reach `main`, regardless of how it was written.
+Combined with branch protection (see [[Protecting the Main Branch]]), it becomes impossible for unformatted or untyped code to reach `main`, regardless of how it was written.
 
 Note also **what** this job checks. Because the hooks include `mypy`, this job is your type checking gate as well as your formatting gate; there is no separate mypy step in the workflow. It also runs `check-github-workflows`, so the CI pipeline validates its own configuration.
 
@@ -249,7 +249,7 @@ Occasionally something passes locally and fails on the runner. Usual causes, in 
 
 ## Making checks required
 
-CI that merely reports failure is advisory. To make it more useful, mark the checks as required in a branch ruleset, so a pull request cannot merge while they are red. That is covered in [Protecting the Main Branch](#), and it is the step that turns this workflow from a suggestion into a guarantee.
+CI that merely reports failure is advisory. To make it more useful, mark the checks as required in a branch ruleset, so a pull request cannot merge while they are red. That is covered in [[Protecting the Main Branch]], and it is the step that turns this workflow from a suggestion into a guarantee.
 
 ## Other useful workflows
 
@@ -284,4 +284,4 @@ Links rot without anyone touching the repository: a supplier moves their documen
 
 ## Next
 
-CI proves the code is good. [Deployment](#) covers the other half of CI/CD: automatically publishing the result once it is.
+CI proves the code is good. [[Deployment]] covers the other half of CI/CD: automatically publishing the result once it is.
