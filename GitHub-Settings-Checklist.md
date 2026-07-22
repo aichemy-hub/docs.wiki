@@ -81,7 +81,7 @@ It can also be locked at organisation level, in which case the checkbox appears 
 
 **Settings > Rules > Rulesets > New ruleset > New branch ruleset**
 
-Covered fully in [Protecting the Main Branch](#). In summary:
+Covered fully in [[Protecting the Main Branch]]. In summary:
 
 | Field | Value |
 | --- | --- |
@@ -125,7 +125,7 @@ On required approvals: with `1`, you cannot merge your own pull request unaided.
 | Secret scanning | On if available | Catches an API key or password committed by accident |
 | Push protection | On if available | Blocks the push before the secret enters history at all |
 
-Routine version updates are configured by `.github/dependabot.yml` in your repository rather than here. See [Dependabot](#).
+Routine version updates are configured by `.github/dependabot.yml` in your repository rather than here. See [[Dependabot]].
 
 Secret scanning and push protection are free on public repositories; on private ones availability depends on your plan. Push protection in particular is worth enabling wherever you can, because removing a secret from git history after the fact is harder than being stopped at the point of pushing.
 
@@ -143,7 +143,7 @@ Under **Build and deployment**, set **Source** to **GitHub Actions**.
 
 The default is **Deploy from a branch**, which expects prebuilt HTML on a `gh-pages` branch. With that default, the `actions/deploy-pages` step fails with an error that does not obviously point at this setting. If your documentation deployment fails on its final step, check here first.
 
-Set this only after the deployment workflow exists. See [Deployment](#).
+Set this only after the deployment workflow exists. See [[Deployment]].
 
 On a private repository, published Pages sites require GitHub Enterprise. On other plans the workflow runs and then fails at the publish step.
 
