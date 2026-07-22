@@ -237,4 +237,4 @@ Point 4. ensures that if someone opens their first pull request and it immediate
 
 ## Next
 
-With the repository laid out, move on to [Pre-commit Hooks](#), which sets up the quality checks that run on your machine. Those same checks are then re-run in CI, so it is the natural next step.
+With the repository laid out, move on to [[Pre‐Commit Hooks]], which sets up the quality checks that run on your machine. Those same checks are then re-run in CI, so it is the natural next step.
