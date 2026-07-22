@@ -3,6 +3,13 @@ Welcome to the aichemy software wiki!
 :octocat: **[[Python Repo Setup Guide]]**
 
 - [[Repository Foundations]]
+- [[Pre‐Commit Hooks]]
+- [[Continuous Integration]]
+- [[Deployment]]
+- [[Protecting the Main Branch]]
+- [[Dependabot]]
+- [[Issue and PR Templates]]
+- [[GitHub Settings Checklist]]
 
 📈 **[[NMR Facility]]**
 
