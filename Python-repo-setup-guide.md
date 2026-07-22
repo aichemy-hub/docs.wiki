@@ -15,13 +15,13 @@ The pages build on each other in the order below, so if you are setting up a new
 | Page | What it covers |
 | --- | --- |
 | [[Repository Foundations]] | Creating the repository and laying out the files that everything else assumes: `pyproject.toml`, `.gitignore`, the `.github/` directory, and how the two example repos manage dependencies. |
-| [Pre-commit Hooks](#) | Automatic formatting, linting and type checking that runs on your machine before a commit is created. This is your first and fastest quality gate that catches problems in seconds rather than minutes. |
-| [Continuous Integration](#) | GitHub Actions from first principles: workflows, jobs, steps and runners. Walks through the `ci.yml`, explains matrix builds across operating systems, and shows how the pre-commit hooks are re-run in CI as a QA step. |
-| [Deployment](#) | The "CD" half of CI/CD. How to build a MkDocs site and publish it to GitHub Pages automatically on every merge to `main`, including the Pages settings and token permissions that make it work. |
-| [Protecting the Main Branch](#) | Why `main` should be read only to everyone (including you), and how to configure a ruleset so changes can only arrive through a reviewed pull request with passing checks. |
-| [Dependabot](#) | The bot that opens pull requests when your dependencies release new versions. Covers what it monitors, how to configure it, and how to have its pull requests approved and merged automatically without that being reckless. |
-| [Issue and PR Templates](#) | Structured forms that prompt contributors for the information you actually need when they report a bug, request a feature or open a pull request. |
-| [GitHub Settings Checklist](#) | A consolidated reference for every setting in the GitHub web interface that the rest of this guide depends on. Useful as a final sweep once your files are in place. |
+| [[Pre-commit Hooks]] | Automatic formatting, linting and type checking that runs on your machine before a commit is created. This is your first and fastest quality gate that catches problems in seconds rather than minutes. |
+| [[Continuous Integration]] | GitHub Actions from first principles: workflows, jobs, steps and runners. Walks through the `ci.yml`, explains matrix builds across operating systems, and shows how the pre-commit hooks are re-run in CI as a QA step. |
+| [[Deployment]] | The "CD" half of CI/CD. How to build a MkDocs site and publish it to GitHub Pages automatically on every merge to `main`, including the Pages settings and token permissions that make it work. |
+| [[Protecting the Main Branch]] | Why `main` should be read only to everyone (including you), and how to configure a ruleset so changes can only arrive through a reviewed pull request with passing checks. |
+| [[Dependabot]] | The bot that opens pull requests when your dependencies release new versions. Covers what it monitors, how to configure it, and how to have its pull requests approved and merged automatically without that being reckless. |
+| [[Issue and PR Templates]] | Structured forms that prompt contributors for the information you actually need when they report a bug, request a feature or open a pull request. |
+| [[GitHub Settings Checklist]] | A consolidated reference for every setting in the GitHub web interface that the rest of this guide depends on. Useful as a final sweep once your files are in place. |
 
 ## The shape of the finished thing
 
