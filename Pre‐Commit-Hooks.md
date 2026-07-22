@@ -200,7 +200,7 @@ git commit --no-verify
 
 This skips all hooks. There are legitimate uses (committing work in progress to a scratch branch to move it between machines) and one illegitimate one, which is getting a broken commit onto a shared branch because you are in a hurry.
 
-The illegitimate use is largely prevented by re running the same hooks in CI, covered on the [Continuous Integration](#) page. `--no-verify` gets past your laptop but it does not get past a required status check.
+The illegitimate use is largely prevented by re running the same hooks in CI, covered on the [[Continuous Integration]] page. `--no-verify` gets past your laptop but it does not get past a required status check.
 
 ## Keeping hooks up to date
 
@@ -239,8 +239,8 @@ The `cron` expression `0 0 * * 1` means minute 0, hour 0, any day of month, any 
 
 Because the result is a pull request rather than a direct push, CI runs against the updated hooks before anything merges. If a new `ruff` release introduces a rule your code violates, you find out in a pull request you can close, not in a broken `main`.
 
-That pull request can also be merged automatically. See [Dependabot](#), which covers the shared auto-merge workflow handling both bots.
+That pull request can also be merged automatically. See [[Dependabot]], which covers the shared auto-merge workflow handling both bots.
 
 ## Next
 
-The same hooks that run on your laptop should also run on GitHub's servers, so that a `--no-verify` commit or an uninstalled hook cannot slip past. That, plus the test suite, is [Continuous Integration](#).
+The same hooks that run on your laptop should also run on GitHub's servers, so that a `--no-verify` commit or an uninstalled hook cannot slip past. That, plus the test suite, is [[Continuous Integration]].
