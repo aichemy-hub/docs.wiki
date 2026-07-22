@@ -9,6 +9,7 @@
 - [[Protecting the Main Branch]]
 - [[Dependabot]]
 - [[Issue and PR Templates]]
+- [[GitHub Settings Checklist]]
 
 📈 **[[NMR Facility]]**
 
