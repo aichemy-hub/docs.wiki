@@ -291,4 +291,4 @@ Otherwise, test by clicking **New issue** on GitHub after merging and confirming
 
 ## Next
 
-The [GitHub Settings Checklist](#) collects every web interface setting the whole guide depends on, as a final pass to confirm nothing is missing.
+The [[GitHub Settings Checklist]] collects every web interface setting the whole guide depends on, as a final pass to confirm nothing is missing.
