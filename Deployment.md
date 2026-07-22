@@ -210,4 +210,4 @@ The general principle: automate deployment when the target is stateless, reversi
 
 ## Next
 
-All of this rests on `main` being trustworthy. [Protecting the Main Branch](#) is what makes it so.
+All of this rests on `main` being trustworthy. [[Protecting the Main Branch]] is what makes it so.
