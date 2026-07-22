@@ -14,7 +14,7 @@ You may think that if everyone is careful the protection mostly gets in your own
 
 **It creates a record.** Six months later, when the results from March look wrong, "what changed and why" is answerable. Each pull request carries a description, a discussion, a review and, ideally, link to the issue that prompted it. A stream of direct commits to `main` is less useful.
 
-**It makes automated dependency merging safe.** Approving a bot's pull requests automatically sounds alarming, and would be, except that a protected `main` means the bot's changes still have to pass the test suite before they end up in `main`. See [Dependabot](#).
+**It makes automated dependency merging safe.** Approving a bot's pull requests automatically sounds alarming, and would be, except that a protected `main` means the bot's changes still have to pass the test suite before they end up in `main`. See [[Dependabot]].
 
 Protection stops *you* pushing to `main` accidentally, which is a mistake experienced developers make regularly. 
 
@@ -111,7 +111,7 @@ This is what makes protection tolerable in practice. You are not sitting watchin
 
 `gh pr merge --auto` requests auto-merge; the branch ruleset decides whether the requirements are met. The bot cannot bypass anything. It supplies the approval, and the protection still demands that every required check passes before the merge happens. If Dependabot proposes an update that breaks your tests, the pull request stays open with a red cross, exactly as a human's would.
 
-If **Allow auto-merge** is not enabled in settings, `gh pr merge --auto` fails and the whole automation does nothing. See the [GitHub Settings Checklist](#).
+If **Allow auto-merge** is not enabled in settings, `gh pr merge --auto` fails and the whole automation does nothing. See the [[GitHub Settings Checklist]].
 
 ## Verifying it works
 
@@ -142,4 +142,4 @@ If the push succeeds, the ruleset is not targeting the branch you think it is. C
 
 ## Next
 
-With `main` protected and CI required, automated dependency updates become safe to merge without review. That is [Dependabot](#).
+With `main` protected and CI required, automated dependency updates become safe to merge without review. That is [[Dependabot]].
