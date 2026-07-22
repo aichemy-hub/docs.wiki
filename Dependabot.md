@@ -136,7 +136,7 @@ jobs:
 
 The workflow triggers on every pull request but this condition stops it immediately unless the author is one of two named bots. Nothing a human opens is ever touched.
 
-Note that it covers `pre-commit-ci[bot]` as well, so the weekly hook update pull requests described in [Pre-commit Hooks](#) flow through the same path.
+Note that it covers `pre-commit-ci[bot]` as well, so the weekly hook update pull requests described in [[Pre‐Commit Hooks]] flow through the same path.
 
 `github.event.pull_request.user.login` reads from the event payload: the JSON describing what triggered the run. Most workflow conditions are built by reading this object.
 
@@ -167,7 +167,7 @@ gh pr merge --auto --merge "$PR_URL"
 
 ## Why this is not reckless
 
-Auto approving a machine's pull requests sounds like a red flag. It is safe, but only because of the combination described in [Protecting the Main Branch](#), and it is worth thinking about why:
+Auto approving a machine's pull requests sounds like a red flag. It is safe, but only because of the combination described in [[Protecting the Main Branch]], and it is worth thinking about why:
 
 1. `main` is protected, so nothing merges except through a pull request.
 2. Required status checks mean the pull request cannot merge until the full test suite passes on every platform in the matrix, plus the pre-commit job covering formatting, linting and type checking.
@@ -233,4 +233,4 @@ Also worth enabling, in **Settings > General > Pull Requests**: **Automatically 
 
 ## Next
 
-[Issue and PR Templates](#) covers the human side of the same workflow: making sure the pull requests people open contain the information reviewers need.
+[[Issue and PR Templates]] covers the human side of the same workflow: making sure the pull requests people open contain the information reviewers need.
