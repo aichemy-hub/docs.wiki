@@ -229,11 +229,11 @@ Please delete all options that do not apply to your pull request. For example, i
 
 **Description** prompts for what changed and why. The italic text is instructions to the author, meant to be deleted.
 
-`Fixes # (issue)` is functional rather than decorative. Writing `Fixes #42` makes GitHub link the pull request to issue 42 and **close that issue automatically when the pull request merges**. The recognised keywords are `Fixes`, `Closes` and `Resolves`. This is the mechanism that keeps an issue tracker honest; without it, issues stay open long after the work is done and the backlog becomes fiction.
+`Fixes # (issue)` is functional rather than decorative. Writing `Fixes #42` makes GitHub link the pull request to issue 42 and **close that issue automatically when the pull request merges**. The recognised keywords are `Fixes`, `Closes` and `Resolves`. 
 
-**Type of change** classifies the work. This shapes review: a reviewer reads a refactor differently from a bug fix, and the word "Breaking" appearing in a description is a prompt to check who else depends on the code before approving.
+**Type of change** classifies the work. A reviewer reads a refactor differently from a bug fix, and the word "Breaking" appearing in a description is a prompt to check who else depends on the code before approving.
 
-**Checklist** is the interesting one, and worth being clear eyed about. Several items duplicate what CI already enforces: tests passing and pre-commit succeeding are checked automatically and cannot be lied about, because a red check blocks the merge. Their value here is as a reminder to run them *before* pushing, which saves a slow round trip through CI.
+**Checklist**: Several items duplicate what CI already enforces: tests passing and pre-commit succeeding are checked automatically and cannot be lied about, because a red check blocks the merge. Their value here is as a reminder to run them *before* pushing.
 
 The items CI cannot check are the ones that matter most:
 
@@ -241,11 +241,9 @@ The items CI cannot check are the ones that matter most:
 - Were tests added for the new behaviour? (CI can measure coverage but cannot tell whether the tests are meaningful.)
 - Have follow up issues been opened for the things you knowingly left undone?
 
-That last item is quietly one of the best things in Korobka's template. The realistic alternative to "open an issue for it" is a `TODO` comment nobody reads again.
+### Alternative layout
 
-### The two repositories differ
-
-opentrons-drivers uses checkboxes for the type of change rather than asking you to delete lines, and splits the checklist into two sections:
+You could use checkboxes for the type of change rather than asking you to delete lines, and splits the checklist into sections:
 
 ```markdown
 ## Key checklist
@@ -259,32 +257,26 @@ opentrons-drivers uses checkboxes for the type of change rather than asking you 
 - [ ] Tests added or an issue has been opened to tackle that in the future. (Indicate issue here: # (issue))
 ```
 
-The split acknowledges something real: a checklist where every item is equally weighted gets ticked uniformly without thought. Separating the two things that always matter from the ones that sometimes do gives the author a reason to actually read them.
+A checklist where every item is equally weighted gets ticked uniformly without thought. Separating the two things that always matter from the ones that sometimes do gives the author a reason to actually read them.
 
-The delete versus tick distinction is a genuine trade off. Ticking is less effort and the boxes remain visible as a record. Deleting produces a cleaner final description and forces an explicit choice. Neither is wrong; pick one and be consistent.
+Ticking is less effort and the boxes remain visible as a record. Deleting produces a cleaner final description and forces an explicit choice. Both are fine.
 
 ### Keeping it short
 
-The strongest advice about pull request templates is to keep them shorter than feels right. Every item you add dilutes the ones already there. A twenty item checklist is not twice as rigorous as a ten item one; it is a form people tick through without reading, which is worse than five items they actually consider.
-
-Both examples here sit at a defensible length. If you add to yours, consider removing something.
-
-### Multiple pull request templates
-
-You can offer several by putting them in `.github/PULL_REQUEST_TEMPLATE/` (a directory, note) and selecting one with a URL query parameter such as `?template=bugfix.md`. In practice this is rarely worth it, because nobody remembers the URLs. One good template beats four unused ones.
+The strongest advice about pull request templates is to keep them short. A twenty item checklist is not twice as rigorous as a ten item one; it is just more likely to be read less thoroughly.
 
 ## Where these files can live
 
 Both templates and workflows are read from `.github/` on the **default branch**. Two consequences:
 
-- Editing a template on a feature branch has no visible effect until it merges. This confuses people testing a new template, since the chooser stubbornly shows the old version.
-- If your organisation has a `.github` repository, templates defined there apply to every repository that lacks its own. Useful for a group standardising across many projects; a source of confusion if you do not know it exists and templates appear from nowhere.
+- Editing a template on a feature branch has no visible effect until it merges. This confuses people testing a new template, since the chooser only shows the old version.
+- If your organisation has a `.github` repository, templates defined there apply to every repository that lacks its own. Useful for a group standardising across many projects but a source of confusion if you do not know it exists and templates appear from nowhere.
 
 ## Verifying your templates
 
 Issue forms are validated against a schema, and a malformed file is **silently ignored**: the template simply does not appear in the chooser, with no error anywhere.
 
-Guard against this by extending the `check-jsonschema` hook already present in both repositories' pre-commit configs. It currently validates workflows:
+Guard against this by extending the `check-jsonschema` hook. It currently validates workflows:
 
 ```yaml
   - repo: https://github.com/python-jsonschema/check-jsonschema
@@ -293,7 +285,7 @@ Guard against this by extending the `check-jsonschema` hook already present in b
       - id: check-github-workflows
 ```
 
-The same repository provides `check-github-issue-forms` alongside it, so adding that hook id gives your issue templates the same protection your workflows already have. Worth doing, given that the failure mode is invisible.
+The same repository provides `check-github-issue-forms` alongside it, so adding that hook id gives your issue templates the same protection your workflows already have.
 
 Otherwise, test by clicking **New issue** on GitHub after merging and confirming each template appears and each required field behaves.
 
