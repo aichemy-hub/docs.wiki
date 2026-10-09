@@ -21,7 +21,7 @@ A script `/nomad/backup_nomad.sh` is run by a cronjob at 2am every day.
 To add a line to the crontab, run `sudo crontab -e` and add a line like the below:
 
 ```bash
-0 2 * * * /nomad/backup_nomad.sh >> /var/log/nomad_backup.log 2>&1
+0 2 * * * /nomad/backup_nomad.sh >> /var/log/nomad_backup.log 2>&1 || printf "Subject: ERROR backing up mongodb\n\nThere was a failure backing up mongodb, check the logs and/or back up manually." |  /usr/sbin/sendmail -v nomad_admins@imperial.ac.uk
 ```
 
 The backup_nomad.sh script itself handles both backing up the mongodb and the datastore of raw data files:
@@ -75,4 +75,4 @@ else
 fi
 ```
 
-**If the backups stop working for any reason there will be no way to tell. We should set up monitoring and in the meantime manually check ~weekly if backups are appearing in `/mnt/aichemyrds/ephemeral`.**
+For the emailing on failure to work it was required to install and configure `msmtp` (this creates automatically a symlink for `sendmail`).
